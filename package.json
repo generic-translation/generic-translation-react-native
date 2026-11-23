@@ -1,0 +1,66 @@
+{
+  "name": "@loqua/react-native",
+  "version": "0.1.0",
+  "description": "Loqua for React Native and Expo: <T> with nested <Text>, persisted locale, device locale detection, bundled/CDN translations with offline cache, RTL helpers.",
+  "license": "MIT",
+  "homepage": "https://github.com/JacobFV/loqua-react-native#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/JacobFV/loqua-react-native.git" },
+  "bugs": { "url": "https://github.com/JacobFV/loqua-react-native/issues" },
+  "publishConfig": { "access": "public" },
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "sideEffects": ["./dist/polyfills.js", "./dist/polyfills.cjs"],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "react-native": "./dist/index.cjs",
+  "exports": {
+    ".": {
+      "react-native": "./dist/index.cjs",
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./polyfills": {
+      "react-native": "./dist/polyfills.cjs",
+      "import": { "types": "./dist/polyfills.d.ts", "default": "./dist/polyfills.js" },
+      "require": { "types": "./dist/polyfills.d.cts", "default": "./dist/polyfills.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "example:typecheck": "cd examples/expo-app && pnpm install && pnpm typecheck",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "@loqua/core": "^0.1.0",
+    "@loqua/react": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@react-native-async-storage/async-storage": ">=1.17.0",
+    "expo-localization": ">=14.0.0",
+    "react": ">=18",
+    "react-native": ">=0.73",
+    "react-native-localize": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-async-storage/async-storage": { "optional": true },
+    "expo-localization": { "optional": true },
+    "react-native-localize": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.3",
+    "@types/react-test-renderer": "^19.0.0",
+    "react": "19.0.0",
+    "react-native": "0.79.6",
+    "react-test-renderer": "19.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "keywords": ["i18n", "l10n", "translation", "react-native", "expo", "icu", "loqua"]
+}

@@ -1,0 +1,6 @@
+{
+  "cf2bda0539e02940aa659b2e1614ad15": "Bienvenue sur Loqua",
+  "b8dc8359476d7145b52efdc5921d428f": "Bonjour <0>{user}</0>, vous avez {n, plural, one {un nouveau message} other {{v0, number} nouveaux messages}}.",
+  "c7525bec7294d7c6c38bc41dd005b937": "Redémarrez l’application pour appliquer la nouvelle direction de mise en page.",
+  "a06db47812c63945dc052a811e5493dd": "Direction de la mise en page : {dir}"
+}

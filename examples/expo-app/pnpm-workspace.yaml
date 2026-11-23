@@ -1,0 +1,9 @@
+# Metro does not follow pnpm's symlinked node_modules layout reliably.
+nodeLinker: hoisted
+
+allowBuilds:
+  esbuild: false
+
+overrides:
+  "@loqua/core": "link:../../../core"
+  "@loqua/react": "link:../../../react"

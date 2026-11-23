@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: false
+
+overrides:
+  "@loqua/core": "link:../core"
+  "@loqua/react": "link:../react"

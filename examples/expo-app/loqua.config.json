@@ -1,0 +1,6 @@
+{
+  "defaultLocale": "en",
+  "locales": ["es", "fr", "ar"],
+  "src": ["App.tsx", "src/**/*.{ts,tsx}"],
+  "output": "locales/[locale].json"
+}

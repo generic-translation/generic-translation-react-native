@@ -1,0 +1,27 @@
+{
+  "name": "loqua-expo-example",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@loqua/core": "^0.1.0",
+    "@loqua/react": "^0.1.0",
+    "@loqua/react-native": "link:../..",
+    "@react-native-async-storage/async-storage": "2.1.2",
+    "expo": "~53.0.0",
+    "expo-localization": "~16.1.0",
+    "expo-status-bar": "~2.2.0",
+    "react": "19.0.0",
+    "react-native": "0.79.6"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "~5.8.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Loqua Example",
+    "slug": "loqua-expo-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "supportsTablet": true, "infoPlist": { "CFBundleAllowMixedLocalizations": true } },
+    "android": {},
+    "plugins": [
+      ["expo-localization", { "supportedLocales": { "ios": ["en", "es", "fr", "ar"], "android": ["en", "es", "fr", "ar"] } }]
+    ]
+  }
+}
