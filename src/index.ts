@@ -1,5 +1,5 @@
-// Everything from @loqua/react under the same names (the CLI treats this package like
-// @loqua/react), except LoquaProvider and LocaleSelector, which are the native versions.
+// Everything from @generic-translation/react under the same names (the CLI treats this package like
+// @generic-translation/react), except GenericTranslationProvider and LocaleSelector, which are the native versions.
 export {
   T,
   Var,
@@ -9,21 +9,21 @@ export {
   RelativeTime,
   Plural,
   Branch,
-  useLoqua,
+  useGenericTranslation,
   useDictionary,
   useLocale,
   useSetLocale,
   useLocales,
   useLocaleProperties,
   useLocaleDirection,
-  useLoquaContext,
-  LoquaContext,
+  useGenericTranslationContext,
+  GenericTranslationContext,
   serializeChildren,
   localizePath,
-} from "@loqua/react";
+} from "@generic-translation/react";
 export type {
   TProps,
-  LoquaContextValue,
+  GenericTranslationContextValue,
   VarProps,
   NumProps,
   CurrencyProps,
@@ -37,10 +37,10 @@ export type {
   TranslateFunction,
   MessageValues,
   LocaleProperties,
-} from "@loqua/react";
+} from "@generic-translation/react";
 
-export { LoquaProvider, useRTLReloadNeeded } from "./provider";
-export type { LoquaProviderProps } from "./provider";
+export { GenericTranslationProvider, useRTLReloadNeeded } from "./provider";
+export type { GenericTranslationProviderProps } from "./provider";
 export { LocaleSelector } from "./components";
 export type { LocaleSelectorProps } from "./components";
 

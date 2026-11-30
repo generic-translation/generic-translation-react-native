@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Loqua Example",
-    "slug": "loqua-expo-example",
+    "name": "Generic Translation Example",
+    "slug": "generic-translation-expo-example",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",

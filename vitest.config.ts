@@ -8,15 +8,15 @@ const dep = (p: string) => fileURLToPath(new URL(`./node_modules/${p}`, import.m
 export default defineConfig({
   esbuild: { jsx: "automatic" },
   resolve: {
-    // The linked @loqua/react has its own node_modules; force one shared React instance.
+    // The linked @generic-translation/react has its own node_modules; force one shared React instance.
     dedupe: ["react"],
     alias: [
       { find: /^react$/, replacement: dep("react/index.js") },
       { find: /^react\/jsx-runtime$/, replacement: dep("react/jsx-runtime.js") },
       { find: /^react\/jsx-dev-runtime$/, replacement: dep("react/jsx-dev-runtime.js") },
       { find: /^react-native$/, replacement: test("mocks/react-native.tsx") },
-      { find: /^@loqua\/react-native\/polyfills$/, replacement: src("polyfills.ts") },
-      { find: /^@loqua\/react-native$/, replacement: src("index.ts") },
+      { find: /^@generic-translation\/react-native\/polyfills$/, replacement: src("polyfills.ts") },
+      { find: /^@generic-translation\/react-native$/, replacement: src("index.ts") },
     ],
   },
   test: {
@@ -24,6 +24,6 @@ export default defineConfig({
     include: ["test/**/*.test.{ts,tsx}"],
     restoreMocks: true,
     setupFiles: ["test/setup.ts"],
-    server: { deps: { inline: [/@loqua\//] } },
+    server: { deps: { inline: [/@generic-translation\//] } },
   },
 });

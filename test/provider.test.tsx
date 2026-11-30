@@ -2,24 +2,24 @@ import { act } from "react-test-renderer";
 import { useEffect } from "react";
 import { I18nManager } from "react-native";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import * as ReactSurface from "@loqua/react";
-import { hashSourceSync } from "@loqua/core";
-import * as Native from "@loqua/react-native";
+import * as ReactSurface from "@generic-translation/react";
+import { hashSourceSync } from "@generic-translation/core";
+import * as Native from "@generic-translation/react-native";
 import {
-  LoquaProvider,
+  GenericTranslationProvider,
   T,
   Var,
   Num,
   Plural,
   createMemoryStorage,
   serializeChildren,
-  useLoqua,
+  useGenericTranslation,
   useLocale,
   useLocaleDirection,
   useRTLReloadNeeded,
   useSetLocale,
   type StorageAdapter,
-} from "@loqua/react-native";
+} from "@generic-translation/react-native";
 import { Text } from "react-native";
 import { render, settle, shape, text } from "./helpers";
 
@@ -27,7 +27,7 @@ const h = (source: string, context?: string) => hashSourceSync(context ? { sourc
 
 function Probe({ onLocale }: { onLocale?: (l: string) => void }) {
   const locale = useLocale();
-  const t = useLoqua();
+  const t = useGenericTranslation();
   useEffect(() => onLocale?.(locale), [locale, onLocale]);
   return (
     <Text>
@@ -45,24 +45,24 @@ beforeEach(() => {
 });
 
 describe("surface", () => {
-  it("re-exports the @loqua/react components unmodified", () => {
+  it("re-exports the @generic-translation/react components unmodified", () => {
     expect(Native.T).toBe(ReactSurface.T);
     expect(Native.Var).toBe(ReactSurface.Var);
     expect(Native.Plural).toBe(ReactSurface.Plural);
-    expect(Native.useLoqua).toBe(ReactSurface.useLoqua);
-    expect(Native.LoquaContext).toBe(ReactSurface.LoquaContext);
+    expect(Native.useGenericTranslation).toBe(ReactSurface.useGenericTranslation);
+    expect(Native.GenericTranslationContext).toBe(ReactSurface.GenericTranslationContext);
     expect(Native.serializeChildren).toBe(ReactSurface.serializeChildren);
-    expect(Native.LoquaProvider).not.toBe(ReactSurface.LoquaProvider);
+    expect(Native.GenericTranslationProvider).not.toBe(ReactSurface.GenericTranslationProvider);
     expect(Native.LocaleSelector).not.toBe(ReactSurface.LocaleSelector);
   });
 });
 
-describe("LoquaProvider (native)", () => {
+describe("GenericTranslationProvider (native)", () => {
   it("renders the fallback, then children in the default locale", async () => {
     const r = await render(
-      <LoquaProvider getDeviceLocales={() => []} fallback={<Text>splash</Text>} storage={createMemoryStorage()}>
+      <GenericTranslationProvider getDeviceLocales={() => []} fallback={<Text>splash</Text>} storage={createMemoryStorage()}>
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(r)).toBe("en|Save|2 items");
   });
@@ -71,9 +71,9 @@ describe("LoquaProvider (native)", () => {
     let release!: () => void;
     const slow: StorageAdapter = { getItem: () => new Promise((res) => (release = () => res(null))), setItem: () => {} };
     const r = await render(
-      <LoquaProvider getDeviceLocales={() => []} storage={slow} fallback={<Text>splash</Text>}>
+      <GenericTranslationProvider getDeviceLocales={() => []} storage={slow} fallback={<Text>splash</Text>}>
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(r)).toBe("splash");
     await act(async () => release());
@@ -84,7 +84,7 @@ describe("LoquaProvider (native)", () => {
   it("negotiates the device locale (fr-CA -> fr, region fallbacks) and loads bundled maps (sync, async, module)", async () => {
     const mk = async (translations: Record<string, unknown>, device: string[]) => {
       const r = await render(
-        <LoquaProvider
+        <GenericTranslationProvider
           defaultLocale="en"
           locales={["es", "fr"]}
           storage={createMemoryStorage()}
@@ -92,7 +92,7 @@ describe("LoquaProvider (native)", () => {
           translations={translations as never}
         >
           <Probe />
-        </LoquaProvider>,
+        </GenericTranslationProvider>,
       );
       return text(r);
     };
@@ -104,26 +104,26 @@ describe("LoquaProvider (native)", () => {
   });
 
   it("prefers the stored locale over the device locale", async () => {
-    const storage = createMemoryStorage({ "loqua-locale": "es" });
+    const storage = createMemoryStorage({ "generic-translation-locale": "es" });
     const r = await render(
-      <LoquaProvider locales={["es", "fr"]} storage={storage} getDeviceLocales={() => ["fr"]} translations={{ es }}>
+      <GenericTranslationProvider locales={["es", "fr"]} storage={storage} getDeviceLocales={() => ["fr"]} translations={{ es }}>
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(r)).toContain("es|Guardar");
   });
 
   it("supports async device locale providers and tolerates throwing ones", async () => {
     const a = await render(
-      <LoquaProvider locales={["es"]} storage={createMemoryStorage()} getDeviceLocales={async () => ["es"]} translations={{ es }}>
+      <GenericTranslationProvider locales={["es"]} storage={createMemoryStorage()} getDeviceLocales={async () => ["es"]} translations={{ es }}>
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(a)).toContain("es|");
     const b = await render(
-      <LoquaProvider locales={["es"]} storage={createMemoryStorage()} getDeviceLocales={() => { throw new Error("boom"); }}>
+      <GenericTranslationProvider locales={["es"]} storage={createMemoryStorage()} getDeviceLocales={() => { throw new Error("boom"); }}>
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(b)).toContain("en|");
   });
@@ -137,12 +137,12 @@ describe("LoquaProvider (native)", () => {
     let loadingSeen = false;
     function Controls() {
       setLocale = useSetLocale();
-      const ctx = Native.useLoquaContext();
+      const ctx = Native.useGenericTranslationContext();
       if (ctx.isLoading) loadingSeen = true;
       return null;
     }
     const r = await render(
-      <LoquaProvider
+      <GenericTranslationProvider
         locales={["es", "fr"]}
         storage={storage}
         getDeviceLocales={() => []}
@@ -151,7 +151,7 @@ describe("LoquaProvider (native)", () => {
       >
         <Controls />
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(r)).toBe("en|Save|2 items");
     let done!: Promise<void>;
@@ -166,7 +166,7 @@ describe("LoquaProvider (native)", () => {
     });
     await settle();
     expect(text(r)).toBe("es|Guardar|2 elementos");
-    expect(setItem).toHaveBeenCalledWith("loqua-locale", "es");
+    expect(setItem).toHaveBeenCalledWith("generic-translation-locale", "es");
     expect(onLocaleChange).toHaveBeenLastCalledWith("es");
     await act(async () => setLocale("xx-unknown"));
     expect(text(r)).toContain("es|");
@@ -180,20 +180,20 @@ describe("LoquaProvider (native)", () => {
       return null;
     }
     const props = { locales: ["es"], storage, getDeviceLocales: () => ["en"], translations: { es } };
-    const first = await render(<LoquaProvider {...props}><Controls /><Probe /></LoquaProvider>);
+    const first = await render(<GenericTranslationProvider {...props}><Controls /><Probe /></GenericTranslationProvider>);
     await act(async () => setLocale("es"));
     await settle();
     await settle();
     act(() => first.unmount());
-    const second = await render(<LoquaProvider {...props}><Probe /></LoquaProvider>);
+    const second = await render(<GenericTranslationProvider {...props}><Probe /></GenericTranslationProvider>);
     expect(text(second)).toBe("es|Guardar|2 elementos");
   });
 
   it("falls back to in-memory storage when AsyncStorage is not installed", async () => {
     const r = await render(
-      <LoquaProvider locales={["es"]} getDeviceLocales={() => ["es"]} translations={{ es }}>
+      <GenericTranslationProvider locales={["es"]} getDeviceLocales={() => ["es"]} translations={{ es }}>
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(r)).toContain("es|");
   });
@@ -202,9 +202,9 @@ describe("LoquaProvider (native)", () => {
     expect(typeof (globalThis as { document?: unknown }).document).toBe("undefined");
     expect(typeof (globalThis as { window?: unknown }).window).toBe("undefined");
     await render(
-      <LoquaProvider locales={["es"]} getDeviceLocales={() => ["es"]} translations={{ es }}>
+      <GenericTranslationProvider locales={["es"]} getDeviceLocales={() => ["es"]} translations={{ es }}>
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
   });
 
@@ -213,9 +213,9 @@ describe("LoquaProvider (native)", () => {
       return <Text>{useLocaleDirection()}</Text>;
     }
     const r = await render(
-      <LoquaProvider locales={["ar"]} locale="ar" storage={createMemoryStorage()}>
+      <GenericTranslationProvider locales={["ar"]} locale="ar" storage={createMemoryStorage()}>
         <Dir />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(r)).toBe("rtl");
   });
@@ -235,11 +235,11 @@ describe("<T> in React Native", () => {
 
   it("renders the source with nested Text intact", async () => {
     const r = await render(
-      <LoquaProvider storage={createMemoryStorage()} getDeviceLocales={() => []}>
+      <GenericTranslationProvider storage={createMemoryStorage()} getDeviceLocales={() => []}>
         <Text testID="root">
           <T>{source}</T>
         </Text>
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(shape(r)).toBe("Text(root)[Hello Text(bold)[world], Text(it)[friend]!]");
   });
@@ -249,11 +249,11 @@ describe("<T> in React Native", () => {
       es: { [message.hash]: "Hola, <1>amigo</1> y <0>mundo</0>!" },
     };
     const r = await render(
-      <LoquaProvider locales={["es"]} locale="es" storage={createMemoryStorage()} translations={translations}>
+      <GenericTranslationProvider locales={["es"]} locale="es" storage={createMemoryStorage()} translations={translations}>
         <Text testID="root">
           <T>{source}</T>
         </Text>
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(shape(r)).toBe("Text(root)[Hola, Text(it)[amigo] y Text(bold)[mundo]!]");
   });
@@ -270,11 +270,11 @@ describe("<T> in React Native", () => {
     const m = serializeChildren(tree)!;
     const translations = { es: { [m.hash]: "{who} tiene {n, plural, one {una tarea} other {{v0, number} tareas}}" } };
     const r = await render(
-      <LoquaProvider locales={["es"]} locale="es" storage={createMemoryStorage()} translations={translations}>
+      <GenericTranslationProvider locales={["es"]} locale="es" storage={createMemoryStorage()} translations={translations}>
         <Text testID="root">
           <T>{tree}</T>
         </Text>
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(shape(r)).toBe("Text(root)[Ana tiene 2 tareas]");
   });
@@ -282,11 +282,11 @@ describe("<T> in React Native", () => {
   it("ignores a translation with missing tags", async () => {
     const translations = { es: { [message.hash]: "Hola <0>mundo</0>" } };
     const r = await render(
-      <LoquaProvider locales={["es"]} locale="es" storage={createMemoryStorage()} translations={translations}>
+      <GenericTranslationProvider locales={["es"]} locale="es" storage={createMemoryStorage()} translations={translations}>
         <Text testID="root">
           <T>{source}</T>
         </Text>
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(r)).toBe("Hello world, friend!");
   });
@@ -301,9 +301,9 @@ describe("RTL", () => {
       return null;
     }
     await render(
-      <LoquaProvider locales={["ar"]} locale="ar" applyRTL onRTLChange={onRTLChange} storage={createMemoryStorage()}>
+      <GenericTranslationProvider locales={["ar"]} locale="ar" applyRTL onRTLChange={onRTLChange} storage={createMemoryStorage()}>
         <Reload />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(I18nManager.allowRTL).toHaveBeenCalledWith(true);
     expect(I18nManager.forceRTL).toHaveBeenCalledWith(true);
@@ -313,9 +313,9 @@ describe("RTL", () => {
 
   it("does nothing without the opt-in", async () => {
     await render(
-      <LoquaProvider locales={["ar"]} locale="ar" storage={createMemoryStorage()}>
+      <GenericTranslationProvider locales={["ar"]} locale="ar" storage={createMemoryStorage()}>
         <Text>x</Text>
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(I18nManager.allowRTL).not.toHaveBeenCalled();
   });

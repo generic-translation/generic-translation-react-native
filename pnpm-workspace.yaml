@@ -2,5 +2,5 @@ allowBuilds:
   esbuild: false
 
 overrides:
-  "@loqua/core": "link:../core"
-  "@loqua/react": "link:../react"
+  "@generic-translation/core": "link:../core"
+  "@generic-translation/react": "link:../react"

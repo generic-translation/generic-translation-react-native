@@ -1,4 +1,4 @@
-/** The part of AsyncStorage (and `MMKV`-style wrappers) that Loqua uses. Sync or async. */
+/** The part of AsyncStorage (and `MMKV`-style wrappers) that Generic Translation uses. Sync or async. */
 export interface StorageAdapter {
   getItem(key: string): Promise<string | null | undefined> | string | null | undefined;
   setItem(key: string, value: string): Promise<unknown> | unknown;

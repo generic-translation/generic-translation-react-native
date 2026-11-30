@@ -4,19 +4,19 @@ import {
   determineLocale,
   requiresTranslation,
   standardizeLocale,
-} from "@loqua/core";
+} from "@generic-translation/core";
 import {
-  LoquaContext,
-  LoquaProvider as ReactLoquaProvider,
+  GenericTranslationContext,
+  GenericTranslationProvider as ReactGenericTranslationProvider,
   type Dictionary,
-  type LoquaContextValue,
-} from "@loqua/react";
+  type GenericTranslationContextValue,
+} from "@generic-translation/react";
 import { detectDeviceLocales, type GetDeviceLocales } from "./device";
 import { applyRTL as applyRTLToDevice, type RTLResult } from "./rtl";
 import { detectStorage, type StorageAdapter } from "./storage";
 import { loadLocaleMap, type BundledTranslations, type TranslationMap } from "./translations";
 
-export interface LoquaProviderProps {
+export interface GenericTranslationProviderProps {
   children?: ReactNode;
   /** Rendered until the initial locale and its translations are resolved. Default: nothing (keep your splash screen up). */
   fallback?: ReactNode;
@@ -33,17 +33,17 @@ export interface LoquaProviderProps {
   translations?: BundledTranslations;
   /** Custom loader for a locale's map. When set it replaces bundled/CDN sources. */
   loadTranslations?: (locale: string) => Promise<TranslationMap> | TranslationMap;
-  /** Fetch maps from the Loqua CDN (`fetchCdn`), cached on the device with stale-while-revalidate. */
+  /** Fetch maps from the Generic Translation CDN (`fetchCdn`), cached on the device with stale-while-revalidate. */
   projectId?: string;
-  /** Loqua API origin. */
+  /** Generic Translation API origin. */
   baseUrl?: string;
   /** Custom `fetch` for the CDN request. */
   fetch?: typeof fetch;
   /** Where the chosen locale and CDN cache live. Default: AsyncStorage when installed, else memory. */
   storage?: StorageAdapter;
-  /** Key for the persisted locale. Default `"loqua-locale"`. */
+  /** Key for the persisted locale. Default `"generic-translation-locale"`. */
   storageKey?: string;
-  /** Prefix of the cache keys for CDN maps. Default `"loqua-translations:"`. */
+  /** Prefix of the cache keys for CDN maps. Default `"generic-translation-translations:"`. */
   cachePrefix?: string;
   /** Device language preferences. Default: expo-localization, react-native-localize, then `Intl`. */
   getDeviceLocales?: GetDeviceLocales;
@@ -60,7 +60,7 @@ export interface LoquaProviderProps {
   onRTLChange?: (result: RTLResult) => void;
   /** Loading failures and CDN refresh errors (default: `console.warn`). */
   onError?: (message: string) => void;
-  /** DEVELOPMENT ONLY: see `@loqua/react`. */
+  /** DEVELOPMENT ONLY: see `@generic-translation/react`. */
   devApiKey?: string;
   /** Give up waiting for the initial translations after this long and render the source text. Default 5000 ms. */
   initialLoadTimeoutMs?: number;
@@ -118,8 +118,8 @@ function withTimeout<V>(promise: Promise<V>, ms: number, fallback: V): Promise<V
 
 const EMPTY: TranslationMap = Object.freeze({}) as TranslationMap;
 
-/** Native root of Loqua. Same hooks and components as `@loqua/react`; no DOM, cookies or `document`. */
-export function LoquaProvider(props: LoquaProviderProps): ReactNode {
+/** Native root of Generic Translation. Same hooks and components as `@generic-translation/react`; no DOM, cookies or `document`. */
+export function GenericTranslationProvider(props: GenericTranslationProviderProps): ReactNode {
   const defaultLocale = std(props.defaultLocale ?? DEFAULT_SOURCE_LOCALE);
   const localesKey = (props.locales ?? []).join(",");
   const locales = useMemo(() => {
@@ -130,7 +130,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
   }, [defaultLocale, localesKey]);
 
   const storage = useMemo(() => props.storage ?? detectStorage(), [props.storage]);
-  const storageKey = props.storageKey ?? "loqua-locale";
+  const storageKey = props.storageKey ?? "generic-translation-locale";
 
   const latest = useRef({ props, locales, defaultLocale, storage, storageKey });
   latest.current = { props, locales, defaultLocale, storage, storageKey };
@@ -150,7 +150,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
   const report = useCallback((message: string) => {
     const handler = latest.current.props.onError;
     if (handler) handler(message);
-    else console.warn(`[loqua] ${message}`);
+    else console.warn(`[generic-translation] ${message}`);
   }, []);
 
   const load = useCallback(
@@ -163,7 +163,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
         baseUrl: p.baseUrl,
         fetch: p.fetch,
         storage: s,
-        cachePrefix: p.cachePrefix ?? "loqua-translations:",
+        cachePrefix: p.cachePrefix ?? "generic-translation-translations:",
         onError: report,
         onRefreshed: (refreshed, map) => {
           if (mounted.current) setState((prev) => ({ ...prev, maps: { ...prev.maps, [refreshed]: map } }));
@@ -252,7 +252,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
   if (!state.ready) return <>{props.fallback ?? null}</>;
 
   return (
-    <ReactLoquaProvider
+    <ReactGenericTranslationProvider
       locale={state.locale}
       defaultLocale={defaultLocale}
       locales={locales}
@@ -267,16 +267,16 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
       <NativeBridge setLocale={setLocale} loading={loading > 0}>
         <NativeContext.Provider value={native}>{props.children}</NativeContext.Provider>
       </NativeBridge>
-    </ReactLoquaProvider>
+    </ReactGenericTranslationProvider>
   );
 }
 
 /** Replaces the web provider's `setLocale` (cookie/localStorage/URL based) with the native one. */
 function NativeBridge(props: { setLocale: (locale: string) => Promise<void>; loading: boolean; children?: ReactNode }): ReactNode {
-  const ctx = useContext(LoquaContext);
-  const value = useMemo<LoquaContextValue>(
+  const ctx = useContext(GenericTranslationContext);
+  const value = useMemo<GenericTranslationContextValue>(
     () => ({ ...ctx, setLocale: props.setLocale, isLoading: props.loading || ctx.isLoading }),
     [ctx, props.setLocale, props.loading],
   );
-  return <LoquaContext.Provider value={value}>{props.children}</LoquaContext.Provider>;
+  return <GenericTranslationContext.Provider value={value}>{props.children}</GenericTranslationContext.Provider>;
 }

@@ -1,21 +1,21 @@
 import { Text } from "react-native";
 import { describe, expect, it, vi } from "vitest";
-import { hashSourceSync } from "@loqua/core";
+import { hashSourceSync } from "@generic-translation/core";
 import {
-  LoquaProvider,
+  GenericTranslationProvider,
   cacheKey,
   createMemoryStorage,
   detectDeviceLocales,
   detectStorage,
   intlLocales,
   loadLocaleMap,
-  useLoqua,
-} from "@loqua/react-native";
+  useGenericTranslation,
+} from "@generic-translation/react-native";
 import { render, settle, text } from "./helpers";
 
 const key = hashSourceSync({ source: "Save" });
 function Probe() {
-  const t = useLoqua();
+  const t = useGenericTranslation();
   return <Text>{t("Save")}</Text>;
 }
 
@@ -50,7 +50,7 @@ describe("detectStorage / detectDeviceLocales", () => {
 describe("CDN with on-device cache (stale-while-revalidate)", () => {
   const options = (storage = createMemoryStorage()) => ({
     storage,
-    cachePrefix: "loqua-translations:",
+    cachePrefix: "generic-translation-translations:",
     projectId: "prj_1",
     baseUrl: "https://api.test",
   });
@@ -122,7 +122,7 @@ describe("CDN with on-device cache (stale-while-revalidate)", () => {
     await storage.setItem(cacheKey(options(), "es"), JSON.stringify({ at: 1, map: { [key]: "Guardar (viejo)" } }));
     const fetchFn = vi.fn(async () => jsonResponse({ [key]: "Guardar (nuevo)" }));
     const r = await render(
-      <LoquaProvider
+      <GenericTranslationProvider
         locales={["es"]}
         locale="es"
         projectId="prj_1"
@@ -131,7 +131,7 @@ describe("CDN with on-device cache (stale-while-revalidate)", () => {
         storage={storage}
       >
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     await settle();
     expect(fetchFn).toHaveBeenCalledTimes(1);
@@ -140,7 +140,7 @@ describe("CDN with on-device cache (stale-while-revalidate)", () => {
 
   it("provider: an offline first launch renders the source text without throwing", async () => {
     const r = await render(
-      <LoquaProvider
+      <GenericTranslationProvider
         locales={["es"]}
         locale="es"
         projectId="prj_1"
@@ -149,7 +149,7 @@ describe("CDN with on-device cache (stale-while-revalidate)", () => {
         onError={() => {}}
       >
         <Probe />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(text(r)).toBe("Save");
   });

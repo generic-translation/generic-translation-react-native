@@ -13,8 +13,8 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@loqua/react-native": ["./src/index.ts"],
-      "@loqua/react-native/polyfills": ["./src/polyfills.ts"]
+      "@generic-translation/react-native": ["./src/index.ts"],
+      "@generic-translation/react-native/polyfills": ["./src/polyfills.ts"]
     }
   },
   "include": ["src", "test", "tsup.config.ts", "vitest.config.ts"]

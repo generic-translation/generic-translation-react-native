@@ -1,7 +1,7 @@
 import { useContext, useMemo, useState, type ReactNode } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
-import { getLocaleProperties } from "@loqua/core";
-import { LoquaContext } from "@loqua/react";
+import { getLocaleProperties } from "@generic-translation/core";
+import { GenericTranslationContext } from "@generic-translation/react";
 
 export interface LocaleSelectorProps {
   /** Restrict or reorder the offered locales. Defaults to all provider locales. */
@@ -49,7 +49,7 @@ function labelFor(locale: string, props: Pick<LocaleSelectorProps, "names" | "sh
  * its own name; options are `radio` buttons with a `selected` state inside a `radiogroup`.
  */
 export function LocaleSelector(props: LocaleSelectorProps): ReactNode {
-  const ctx = useContext(LoquaContext);
+  const ctx = useContext(GenericTranslationContext);
   const [open, setOpen] = useState(false);
   const options = props.locales ?? ctx.locales;
   const groupLabel = props.accessibilityLabel ?? "Language";

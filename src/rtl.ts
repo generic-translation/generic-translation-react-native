@@ -1,5 +1,5 @@
 import { I18nManager } from "react-native";
-import { getLocaleDirection } from "@loqua/core";
+import { getLocaleDirection } from "@generic-translation/core";
 
 /** The slice of React Native's `I18nManager` that `applyRTL` touches. */
 export interface I18nManagerLike {

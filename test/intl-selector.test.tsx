@@ -1,8 +1,8 @@
 import { act } from "react-test-renderer";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { LocaleSelector, LoquaProvider, checkIntlSupport, createMemoryStorage, useLocale } from "@loqua/react-native";
+import { LocaleSelector, GenericTranslationProvider, checkIntlSupport, createMemoryStorage, useLocale } from "@generic-translation/react-native";
 import { Text } from "react-native";
-import { installIntlPolyfills, polyfillLoaders } from "@loqua/react-native/polyfills";
+import { installIntlPolyfills, polyfillLoaders } from "@generic-translation/react-native/polyfills";
 import { render, settle, text } from "./helpers";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -78,10 +78,10 @@ describe("LocaleSelector", () => {
   }
   const setup = (selector: React.ReactNode) =>
     render(
-      <LoquaProvider locales={["es", "ar"]} storage={createMemoryStorage()} getDeviceLocales={() => []} loadTranslations={() => ({})}>
+      <GenericTranslationProvider locales={["es", "ar"]} storage={createMemoryStorage()} getDeviceLocales={() => []} loadTranslations={() => ({})}>
         <Current />
         {selector}
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
 
   it("lists languages in their own names as accessible radios and switches on press", async () => {

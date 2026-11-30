@@ -9,7 +9,7 @@ export type IntlFeature =
   | "DisplayNames";
 
 export interface IntlSupport {
-  /** True when everything Loqua uses is present. */
+  /** True when everything Generic Translation uses is present. */
   ok: boolean;
   /** Features that are missing or throw when used. */
   missing: IntlFeature[];
@@ -65,7 +65,7 @@ function probe(feature: IntlFeature): boolean {
 }
 
 /**
- * Check which `Intl` pieces Loqua needs are missing at runtime (Hermes ships only part of
+ * Check which `Intl` pieces Generic Translation needs are missing at runtime (Hermes ships only part of
  * ECMA-402; see the README). Cheap enough to call once at startup and log in development.
  *
  * ```ts

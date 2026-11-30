@@ -2,15 +2,15 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaView, StyleSheet, Text, View } from "react-native";
 import {
   LocaleSelector,
-  LoquaProvider,
+  GenericTranslationProvider,
   Num,
   Plural,
   T,
   Var,
   useLocaleDirection,
-  useLoqua,
+  useGenericTranslation,
   useRTLReloadNeeded,
-} from "@loqua/react-native";
+} from "@generic-translation/react-native";
 
 // Metro needs literal require() calls; the functions load each JSON lazily.
 const translations = {
@@ -21,7 +21,7 @@ const translations = {
 
 export default function App() {
   return (
-    <LoquaProvider
+    <GenericTranslationProvider
       defaultLocale="en"
       locales={["es", "fr", "ar"]}
       translations={translations}
@@ -30,12 +30,12 @@ export default function App() {
     >
       <Home />
       <StatusBar style="auto" />
-    </LoquaProvider>
+    </GenericTranslationProvider>
   );
 }
 
 function Home() {
-  const t = useLoqua();
+  const t = useGenericTranslation();
   const direction = useLocaleDirection();
   const reloadNeeded = useRTLReloadNeeded();
   const unread = 3;
@@ -44,7 +44,7 @@ function Home() {
     <SafeAreaView style={styles.screen}>
       <View style={styles.card}>
         <Text style={styles.title}>
-          <T>Welcome to Loqua</T>
+          <T>Welcome to Generic Translation</T>
         </Text>
         <Text style={styles.body}>
           <T>

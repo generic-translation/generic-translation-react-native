@@ -13,8 +13,8 @@ export default defineConfig({
   external: [
     "react",
     "react-native",
-    "@loqua/core",
-    /^@loqua\/react(\/.*)?$/,
+    "@generic-translation/core",
+    /^@generic-translation\/react(\/.*)?$/,
     "@react-native-async-storage/async-storage",
     "expo-localization",
     "react-native-localize",

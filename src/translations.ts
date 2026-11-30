@@ -1,4 +1,4 @@
-import { Loqua } from "@loqua/core";
+import { GenericTranslation } from "@generic-translation/core";
 import type { StorageAdapter } from "./storage";
 
 export type TranslationMap = Record<string, string>;
@@ -87,7 +87,7 @@ export async function loadLocaleMap(locale: string, options: LoadOptions): Promi
 
   const cached = await readCache(locale, options);
   const revalidate = (async () => {
-    const client = new Loqua({ projectId: options.projectId, baseUrl: options.baseUrl, fetch: options.fetch });
+    const client = new GenericTranslation({ projectId: options.projectId, baseUrl: options.baseUrl, fetch: options.fetch });
     const fresh = await client.fetchCdn(locale);
     if (!isMap(fresh)) throw new Error("CDN returned an unexpected payload");
     await writeCache(locale, fresh, options);

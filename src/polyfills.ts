@@ -126,5 +126,5 @@ export function installIntlPolyfills(
   return report;
 }
 
-// Importing "@loqua/react-native/polyfills" first thing in your entry file installs them.
+// Importing "@generic-translation/react-native/polyfills" first thing in your entry file installs them.
 installIntlPolyfills();

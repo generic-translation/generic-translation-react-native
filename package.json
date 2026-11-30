@@ -1,11 +1,11 @@
 {
-  "name": "@loqua/react-native",
+  "name": "@generic-translation/react-native",
   "version": "0.1.0",
-  "description": "Loqua for React Native and Expo: <T> with nested <Text>, persisted locale, device locale detection, bundled/CDN translations with offline cache, RTL helpers.",
+  "description": "Generic Translation for React Native and Expo: <T> with nested <Text>, persisted locale, device locale detection, bundled/CDN translations with offline cache, RTL helpers.",
   "license": "MIT",
-  "homepage": "https://github.com/JacobFV/loqua-react-native#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/JacobFV/loqua-react-native.git" },
-  "bugs": { "url": "https://github.com/JacobFV/loqua-react-native/issues" },
+  "homepage": "https://github.com/generic-translation/generic-translation-react-native#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/generic-translation/generic-translation-react-native.git" },
+  "bugs": { "url": "https://github.com/generic-translation/generic-translation-react-native/issues" },
   "publishConfig": { "access": "public" },
   "type": "module",
   "engines": { "node": ">=20" },
@@ -36,8 +36,8 @@
     "prepublishOnly": "pnpm build && pnpm test"
   },
   "dependencies": {
-    "@loqua/core": "^0.1.0",
-    "@loqua/react": "^0.1.0"
+    "@generic-translation/core": "^0.1.0",
+    "@generic-translation/react": "^0.1.0"
   },
   "peerDependencies": {
     "@react-native-async-storage/async-storage": ">=1.17.0",
@@ -62,5 +62,5 @@
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   },
-  "keywords": ["i18n", "l10n", "translation", "react-native", "expo", "icu", "loqua"]
+  "keywords": ["i18n", "l10n", "translation", "react-native", "expo", "icu", "generic-translation"]
 }
